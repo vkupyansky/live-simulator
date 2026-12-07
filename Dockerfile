@@ -35,7 +35,7 @@ ENV NODE_ENV=production
 RUN pnpm api:build
 RUN pnpm --filter @live/api deploy --prod /runtime
 
-FROM mcr.microsoft.com/playwright:v1.61.1-noble@sha256:5b8f294aff9041b7191c34a4bab3ac270157a28774d4b0660e9743297b697e48 AS verifier
+FROM mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 AS verifier
 COPY --from=node-base /usr/local /usr/local
 ENV PNPM_HOME=/pnpm
 ENV PATH=/pnpm:$PATH
