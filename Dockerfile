@@ -53,14 +53,14 @@ USER pwuser
 ENTRYPOINT ["pnpm"]
 CMD ["e2e"]
 
-FROM caddy:2.11.9-builder-alpine@sha256:d26fbc8a56ed8c3c1534f5573162d148ad3ed41732665da8526eb181fac0b728 AS caddy-build
+FROM caddy:2.11.9-builder-alpine@sha256:eb9c50343f779a125fd9d5fc3fbafcde2bafb6d61454af0bdad174f3a4eb6ae6 AS caddy-build
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     xcaddy build v2.11.9 --output /usr/bin/caddy \
     --replace golang.org/x/net=golang.org/x/net@v0.62.0 \
     --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.2
 
-FROM caddy:2.11.9-alpine@sha256:0bbb055bda6793c999bde78b1b5ce3e89f829fb031af2cf50056ea1246559fee AS frontend-runtime
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS frontend-runtime
 COPY --from=caddy-build /usr/bin/caddy /usr/bin/caddy
 RUN setcap -r /usr/bin/caddy \
     && apk del --no-cache curl libcap \
