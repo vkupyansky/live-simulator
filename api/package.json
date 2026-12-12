@@ -1,13 +1,13 @@
 {
   "name": "@live/api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "files": [
     "dist"
   ],
   "engines": {
-    "node": "24.22.2",
+    "node": "24.24.0",
     "pnpm": "11.13.1"
   },
   "scripts": {
@@ -16,11 +16,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@fastify/rate-limit": "11.1.0",
-    "@fastify/websocket": "11.3.0",
+    "@fastify/rate-limit": "11.2.1",
+    "@fastify/websocket": "11.3.4",
     "fastify": "5.12.8",
-    "ws": "8.21.1",
-    "zod": "4.6.6"
+    "ws": "8.23.2",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "26.1.1",
