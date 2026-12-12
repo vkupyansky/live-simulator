@@ -2,7 +2,11 @@
 
 FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS node-os
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
+    && apt-get install --yes --no-install-recommends \
+    libc-bin=2.41-12+deb13u6 \
+    libc6=2.41-12+deb13u6 \
+    libzstd1=1.5.7+dfsg-1+deb13u1 \
+    zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 FROM node-os AS node-base
@@ -53,12 +57,19 @@ FROM caddy:2.11.9-builder-alpine@sha256:d26fbc8a56ed8c3c1534f5573162d148ad3ed417
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     xcaddy build v2.11.9 --output /usr/bin/caddy \
-    --replace golang.org/x/net=golang.org/x/net@v0.62.0
+    --replace golang.org/x/net=golang.org/x/net@v0.62.0 \
+    --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.2
 
 FROM caddy:2.11.9-alpine@sha256:0bbb055bda6793c999bde78b1b5ce3e89f829fb031af2cf50056ea1246559fee AS frontend-runtime
 COPY --from=caddy-build /usr/bin/caddy /usr/bin/caddy
 RUN setcap -r /usr/bin/caddy \
     && apk del --no-cache curl libcap \
+    && apk add --no-cache --upgrade \
+    busybox=1.37.0-r32 \
+    busybox-binsh=1.37.0-r32 \
+    ssl_client=1.37.0-r32 \
+    libcrypto3=3.5.10-r0 \
+    libssl3=3.5.10-r0 \
     && addgroup -g 10001 caddy \
     && adduser -D -u 10001 -G caddy caddy \
     && mkdir -p /srv /data /config /tmp/caddy \
